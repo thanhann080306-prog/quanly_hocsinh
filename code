@@ -1,0 +1,373 @@
+CREATE DATABASE quanlyhocsinh;
+USE quanlyhocsinh;
+CREATE TABLE GIAO_VIEN (
+    MaGV VARCHAR(10) PRIMARY KEY,
+    HoTen NVARCHAR(100),
+    NgaySinh DATE,
+    GioiTinh NVARCHAR(10),
+    SoDienThoai VARCHAR(15),
+    Email VARCHAR(100),
+    BoMon NVARCHAR(100)
+);
+
+CREATE TABLE LOP (
+    MaLop VARCHAR(10) PRIMARY KEY,
+    TenLop NVARCHAR(50),
+    Khoi INT,
+    NamHoc VARCHAR(10),
+    MaGVCN VARCHAR(10),
+    FOREIGN KEY (MaGVCN) REFERENCES GIAO_VIEN(MaGV)
+);
+
+CREATE TABLE HOC_SINH (
+    MaHS VARCHAR(10) PRIMARY KEY,
+    HoTen NVARCHAR(100),
+    NgaySinh DATE,
+    GioiTinh NVARCHAR(10),
+    DiaChi NVARCHAR(200),
+    SoDienThoai VARCHAR(15),
+    Email VARCHAR(100),
+    MaLop VARCHAR(10),
+    FOREIGN KEY (MaLop) REFERENCES LOP(MaLop)
+);
+
+CREATE TABLE PHU_HUYNH (
+    MaPH VARCHAR(10) PRIMARY KEY,
+    HoTen NVARCHAR(100),
+    NgaySinh DATE,
+    GioiTinh NVARCHAR(10),
+    SoDienThoai VARCHAR(15),
+    Email VARCHAR(100),
+    NgheNghiep NVARCHAR(100),
+    DiaChi NVARCHAR(200)
+);
+
+CREATE TABLE HOC_SINH_PHU_HUYNH (
+    MaHS VARCHAR(10),
+    MaPH VARCHAR(10),
+    QuanHe NVARCHAR(50),
+    PRIMARY KEY (MaHS, MaPH),
+    FOREIGN KEY (MaHS) REFERENCES HOC_SINH(MaHS),
+    FOREIGN KEY (MaPH) REFERENCES PHU_HUYNH(MaPH)
+);
+
+CREATE TABLE MON_HOC (
+    MaMon VARCHAR(10) PRIMARY KEY,
+    TenMon NVARCHAR(100),
+    SoTiet INT
+);
+
+CREATE TABLE PHAN_CONG_GIANG_DAY (
+    MaGV VARCHAR(10),
+    MaMon VARCHAR(10),
+    MaLop VARCHAR(10),
+    HocKy INT,
+    NamHoc VARCHAR(10),
+    PRIMARY KEY (MaGV, MaMon, MaLop, HocKy, NamHoc),
+    FOREIGN KEY (MaGV) REFERENCES GIAO_VIEN(MaGV),
+    FOREIGN KEY (MaMon) REFERENCES MON_HOC(MaMon),
+    FOREIGN KEY (MaLop) REFERENCES LOP(MaLop)
+);
+
+CREATE TABLE THOI_KHOA_BIEU (
+    MaLop VARCHAR(10),
+    Thu INT,
+    Tiet INT,
+    MaMon VARCHAR(10),
+    PRIMARY KEY (MaLop, Thu, Tiet),
+    FOREIGN KEY (MaLop) REFERENCES LOP(MaLop),
+    FOREIGN KEY (MaMon) REFERENCES MON_HOC(MaMon)
+);
+
+CREATE TABLE DIEM (
+    MaHS VARCHAR(10),
+    MaMon VARCHAR(10),
+    LoaiDiem NVARCHAR(20),
+    Lan INT,
+    Diem FLOAT CHECK (Diem BETWEEN 0 AND 10),
+    PRIMARY KEY (MaHS, MaMon, LoaiDiem, Lan),
+    FOREIGN KEY (MaHS) REFERENCES HOC_SINH(MaHS),
+    FOREIGN KEY (MaMon) REFERENCES MON_HOC(MaMon)
+);
+
+CREATE TABLE DIEM_DANH (
+    MaHS VARCHAR(10),
+    Ngay DATE,
+    TrangThai NVARCHAR(20),
+    GhiChu NVARCHAR(200),
+    PRIMARY KEY (MaHS, Ngay),
+    FOREIGN KEY (MaHS) REFERENCES HOC_SINH(MaHS)
+);
+
+INSERT INTO GIAO_VIEN VALUES
+('GV01', N'Nguyễn Thành An', '1986-03-08', N'Nam', '0929561956', 'annguyenthanh08@gmail.com', N'Toan'),
+('GV02', N'Hoàng Đức Duy', '1987-02-08', N'Nam', '0948927472', 'duyhoang0208@gmail.com', N'Van'),
+('GV03', N'Trần Đình Hiệu', '1985-05-12', N'Nam', '0949472034', 'hieudinhtran1205@gmail.com', N'Anh'),
+('GV04', N'Lê Thị Mai', '1982-05-15', N'Nữ', '0912345678', 'maile82@gmail.com', N'Toán'),
+('GV05', N'Phạm Hồng Sơn', '1979-11-20', N'Nam', '0987654321', 'sonpham79@gmail.com', N'Văn'),
+('GV06', N'Trịnh Kim Chi', '1988-01-12', N'Nữ', '0904123789', 'chitrinh88@gmail.com', N'Anh'),
+('GV07', N'Vũ Đình Lượng', '1985-07-04', N'Nam', '0936123456', 'luongvu85@gmail.com', N'Toán'),
+('GV08', N'Đỗ Thúy Hạnh', '1990-09-30', N'Nữ', '0978222333', 'hanhdo90@gmail.com', N'Văn'),
+('GV09', N'Bùi Quang Đạo', '1983-12-25', N'Nam', '0915999888', 'daobui83@gmail.com', N'Anh'),
+('GV10', N'Hoàng Lan Anh', '1987-03-18', N'Nữ', '0944555666', 'lananh187@gmail.com', N'Toán'),
+('GV11', N'Ngô Gia Tự', '1981-06-10', N'Nam', '0912111222', 'tungogia81@gmail.com', N'Văn'),
+('GV12', N'Lý Mỹ Linh', '1992-08-22', N'Nữ', '0966777888', 'linhly92@gmail.com', N'Anh'),
+('GV13', N'Đặng Văn Hùng', '1984-02-14', N'Nam', '0989000111', 'hungdang84@gmail.com', N'Toán');
+
+INSERT INTO LOP VALUES
+('L01', N'12A1', 12, '2025-2026', 'GV01');
+
+INSERT INTO MON_HOC VALUES
+('M01', N'Toan', 45),
+('M02', N'Ngu Van', 45),
+('M03', N'Tieng Anh', 45),
+('M04', N'Vật Lý', 45),
+('M05', N'Hóa Học', 45),
+('M06', N'Sinh Học', 30),
+('M07', N'Lịch Sử', 30),
+('M08', N'Địa Lý', 30),
+('M09', N'Tin Học', 45),
+('M10', N'GDCD', 30),
+('M11', N'Công Nghệ', 30),
+('M12', N'Thể Dục', 30),
+('M13', N'Âm Nhạc', 30);
+
+INSERT INTO HOC_SINH VALUES
+('HS01', N'Nguyễn Minh Quyết', '2012-01-10', N'Nam', N'Ha Noi', '0982038421', 'quyet07@gmail.com', 'L01'),
+('HS02', N'Đỗ Hữu Bảo', '2012-02-15', N'Nam', N'Quang Ninh', '0982917232', 'huubao15@gmail.com', 'L01'),
+('HS03', N'Nguyễn Bảo Ngọc', '2012-03-20', N'Nữ', N'Ha Noi', '0998919272', 'baongocnguyen@gmail.com', 'L01'),
+('HS04', N'Nguyễn Thu Hiền', '2012-05-28', N'Nữ', N'Ha Noi', '0989819831', 'hienthu112@gmail.com', 'L01'),
+('HS05', N'Nguyễn Hữu Khánh', '2012-05-30', N'Nam', N'Gia Lam', '0981634185', 'huukhanh28@gmail.com', 'L01'),
+('HS06', N'Trần Thị Mai', '2012-08-15', N'Nữ', N'Cầu Giấy', '0912345678', 'maitran1508@gmail.com', 'L01'),
+('HS07', N'Lê Hoàng Nam', '2012-11-22', N'Nam', N'Hà Đông', '0987654321', 'namlehoang@gmail.com', 'L01'),
+('HS08', N'Phạm Phương Thảo', '2012-04-05', N'Nữ', N'Ba Đình', '0901234567', 'thaopham0405@gmail.com', 'L01'),
+('HS09', N'Vũ Đức Anh', '2012-09-10', N'Nam', N'Tây Hồ', '0934567890', 'ducanhvu@gmail.com', 'L01'),
+('HS10', N'Đặng Thu Hà', '2012-12-01', N'Nữ', N'Đống Đa', '0945678901', 'thuha1201@gmail.com', 'L01'),
+('HS11', N'Bùi Văn Kiên', '2012-02-18', N'Nam', N'Hai Bà Trưng', '0967890123', 'kienbuivan@gmail.com', 'L01'),
+('HS12', N'Ngô Trà My', '2012-07-25', N'Nữ', N'Thanh Xuân', '0978901234', 'tramy2507@gmail.com', 'L01'),
+('HS13', N'Hoàng Tuấn Kiệt', '2012-05-14', N'Nam', N'Hoàng Mai', '0989012345', 'tuankiet1405@gmail.com', 'L01'),
+('HS14', N'Đinh Tuyết Mai', '2012-10-30', N'Nữ', N'Nam Từ Liêm', '0990123456', 'tuyetmai3010@gmail.com', 'L01'),
+('HS15', N'Lý Hải Đăng', '2012-06-08', N'Nam', N'Bắc Từ Liêm', '0913456789', 'haidang0608@gmail.com', 'L01');
+
+INSERT INTO PHU_HUYNH VALUES
+('PH01', N'Nguyễn Hữu Khoa', '1985-05-20', N'Nam', '0972643716', 'khoahuu21@gmail.com', N'Công nhân', N'Ha Noi'),
+('PH02', N'Trần Hà Vân', '1988-02-02', N'Nữ', '0996751230', 'tranhavan0202@gmail.com', N'Kế toán', N'Ha Noi'),
+('PH03', N'Lê Văn Tùng', '1981-03-24', N'Nam', '0987245613', 'tungle2403@gmail.com', N'Kỹ sư', N'Ha Noi'),
+('PH04', N'Trần Văn Toàn', '1982-10-15', N'Nam', '0911223344', 'toantran82@gmail.com', N'Kinh doanh', N'Cầu Giấy'),
+('PH05', N'Lê Thị Lan', '1987-03-22', N'Nữ', '0922334455', 'lanle87@gmail.com', N'Giáo viên', N'Hà Đông'),
+('PH06', N'Phạm Đình Trọng', '1980-08-05', N'Nam', '0933445566', 'trongpham80@gmail.com', N'Bác sĩ', N'Ba Đình'),
+('PH07', N'Vũ Thu Thủy', '1985-12-10', N'Nữ', '0944556677', 'thuyvu85@gmail.com', N'Nhân viên văn phòng', N'Đống Đa'),
+('PH08', N'Đặng Thái Sơn', '1983-05-20', N'Nam', '0955667788', 'sondang83@gmail.com', N'Kỹ sư IT', N'Thanh Xuân'),
+('PH09', N'Lương Gia Huy', '1977-12-12', N'Nam', '0911555666', 'huyluong77@gmail.com', N'Giáo viên', N'Hà Nội'),
+('PH10', N'Vũ Mỹ Duyên', '1984-07-08', N'Nữ', '0933777888', 'duyenvu84@gmail.com', N'Kế toán', N'Hải Dương'),
+('PH11', N'Phan Minh Khôi', '1981-03-25', N'Nam', '0982999000', 'khoiphan81@gmail.com', N'Xây dựng', N'Hà Nội'),
+('PH12', N'Bùi Thanh Tâm', '1983-10-14', N'Nữ', '0905111333', 'tambui83@gmail.com', N'Ngân hàng', N'Bắc Ninh'),
+('PH13', N'Tạ Quang Thắng', '1979-06-20', N'Nam', '0916444555', 'thangta79@gmail.com', N'Kiến trúc sư', N'Hà Nội');
+
+INSERT INTO HOC_SINH_PHU_HUYNH VALUES
+('HS01', 'PH01', N'Bố'),
+('HS01', 'PH02', N'Mẹ'),
+('HS02', 'PH03', N'Bố'),
+('HS06', 'PH04', N'Bố'),
+('HS07', 'PH05', N'Mẹ'),
+('HS08', 'PH06', N'Bố'),
+('HS09', 'PH07', N'Mẹ'),
+('HS10', 'PH08', N'Bố');
+
+INSERT INTO DIEM VALUES
+('HS01', 'M01', N'Mieng', 1, 8),
+('HS01', 'M01', N'15p', 1, 7),
+('HS01', 'M01', N'1Tiet', 1, 9),
+('HS02', 'M02', N'Mieng', 1, 7),
+('HS02', 'M02', N'15p', 1, 8),
+('HS03', 'M01', N'1Tiet', 1, 8),
+('HS04', 'M03', N'Thi', 1, 9.5),
+('HS05', 'M02', N'Mieng', 1, 5),
+('HS06', 'M01', N'Miệng', 1, 8),
+('HS06', 'M02', N'15p', 1, 7),
+('HS07', 'M01', N'1Tiết', 1, 9),
+('HS07', 'M03', N'Miệng', 1, 8),
+('HS08', 'M02', N'15p', 1, 6),
+('HS08', 'M03', N'1Tiết', 1, 7),
+('HS09', 'M01', N'Miệng', 1, 9),
+('HS09', 'M04', N'15p', 1, 8),
+('HS10', 'M05', N'1Tiết', 1, 7.5),
+('HS10', 'M02', N'Miệng', 1, 8),
+('HS11', 'M03', N'15p', 1, 6.5),
+('HS11', 'M06', N'1Tiết', 1, 7),
+('HS12', 'M01', N'Miệng', 1, 9),
+('HS12', 'M07', N'15p', 1, 8),
+('HS13', 'M08', N'1Tiết', 1, 7),
+('HS13', 'M02', N'Miệng', 1, 8),
+('HS14', 'M09', N'15p', 1, 9),
+('HS14', 'M03', N'1Tiết', 1, 8.5),
+('HS15', 'M10', N'Miệng', 1, 7),
+('HS15', 'M01', N'15p', 1, 6.5);
+
+INSERT INTO DIEM_DANH VALUES
+('HS01', '2025-09-01', N'Có mặt', ''),
+('HS02', '2025-09-01', N'Vắng', N'Ốm'),
+('HS03', '2025-09-01', N'Muộn', N'Đi muộn'),
+('HS04', '2025-09-01', N'Có mặt', ''),
+('HS06', '2025-09-02', N'Có mặt', ''),
+('HS07', '2025-09-02', N'Có mặt', ''),
+('HS08', '2025-09-02', N'Vắng', N'Ốm'),
+('HS09', '2025-09-02', N'Muộn', N'Đi muộn'),
+('HS10', '2025-09-02', N'Có mặt', ''),
+('HS11', '2025-09-02', N'Có mặt', ''),
+('HS12', '2025-09-02', N'Có mặt', ''),
+('HS13', '2025-09-02', N'Vắng', N'Bận việc gia đình'),
+('HS14', '2025-09-02', N'Có mặt', ''),
+('HS15', '2025-09-02', N'Muộn', N'Tắc đường');
+
+INSERT INTO PHAN_CONG_GIANG_DAY VALUES
+('GV01', 'M01', 'L01', 1, '2025-2026'),
+('GV02', 'M02', 'L01', 1, '2025-2026'),
+('GV03', 'M03', 'L01', 1, '2025-2026'),
+('GV04', 'M04', 'L01', 1, '2025-2026'),
+('GV05', 'M05', 'L01', 1, '2025-2026'),
+('GV06', 'M06', 'L01', 1, '2025-2026'),
+('GV07', 'M07', 'L01', 1, '2025-2026'),
+('GV08', 'M08', 'L01', 1, '2025-2026'),
+('GV09', 'M09', 'L01', 1, '2025-2026'),
+('GV10', 'M10', 'L01', 1, '2025-2026'),
+('GV11', 'M11', 'L01', 1, '2025-2026'),
+('GV12', 'M12', 'L01', 1, '2025-2026'),
+('GV13', 'M13', 'L01', 1, '2025-2026');
+
+INSERT INTO THOI_KHOA_BIEU VALUES
+('L01', 2, 1, 'M01'),
+('L01', 3, 2, 'M02'),
+('L01', 4, 3, 'M03'),
+('L01', 2, 2, 'M04'),
+('L01', 2, 3, 'M05'),
+('L01', 3, 3, 'M06'),
+('L01', 3, 4, 'M07'),
+('L01', 4, 4, 'M08'),
+('L01', 4, 5, 'M09'),
+('L01', 5, 1, 'M10'),
+('L01', 5, 2, 'M11'),
+('L01', 6, 3, 'M12'),
+('L01', 6, 4, 'M13');
+
+SELECT * FROM HOC_SINH;
+
+SELECT HoTen, NgaySinh, GioiTinh FROM HOC_SINH;
+
+SELECT HoTen, BoMon FROM GIAO_VIEN WHERE BoMon = N'Toan';
+
+SELECT HoTen FROM HOC_SINH WHERE MaLop = 'L01';
+
+SELECT HS.HoTen, L.TenLop
+FROM HOC_SINH HS
+JOIN LOP L ON HS.MaLop = L.MaLop;
+
+SELECT HS.HoTen, MH.TenMon, D.Diem
+FROM DIEM D
+JOIN HOC_SINH HS ON D.MaHS = HS.MaHS
+JOIN MON_HOC MH ON D.MaMon = MH.MaMon;
+
+SELECT GV.HoTen, L.TenLop, MH.TenMon
+FROM PHAN_CONG_GIANG_DAY PC
+JOIN GIAO_VIEN GV ON PC.MaGV = GV.MaGV
+JOIN LOP L ON PC.MaLop = L.MaLop
+JOIN MON_HOC MH ON PC.MaMon = MH.MaMon;
+
+SELECT MaLop, COUNT(*) AS SoLuongHocSinh
+FROM HOC_SINH
+GROUP BY MaLop;
+
+SELECT MaHS, AVG(Diem) AS DTB
+FROM DIEM
+GROUP BY MaHS
+HAVING AVG(Diem) > 7;
+
+SELECT HS.HoTen AS HocSinh, PH.HoTen AS PhuHuynh, QH.QuanHe
+FROM HOC_SINH_PHU_HUYNH QH
+JOIN HOC_SINH HS ON QH.MaHS = HS.MaHS
+JOIN PHU_HUYNH PH ON QH.MaPH = PH.MaPH;
+
+SELECT HS.HoTen, DD.Ngay, DD.TrangThai
+FROM DIEM_DANH DD
+JOIN HOC_SINH HS ON DD.MaHS = HS.MaHS;
+
+SELECT L.TenLop, TKB.Thu, TKB.Tiet, MH.TenMon, GV.HoTen
+FROM THOI_KHOA_BIEU TKB
+JOIN LOP L ON TKB.MaLop = L.MaLop
+JOIN MON_HOC MH ON TKB.MaMon = MH.MaMon
+JOIN PHAN_CONG_GIANG_DAY PC 
+    ON PC.MaLop = TKB.MaLop AND PC.MaMon = TKB.MaMon
+JOIN GIAO_VIEN GV ON PC.MaGV = GV.MaGV;
+
+SELECT HS.MaHS, HS.HoTen, ROUND(AVG(D.Diem), 2) AS DiemTrungBinh
+FROM HOC_SINH HS
+JOIN DIEM D ON HS.MaHS = D.MaHS
+GROUP BY HS.MaHS, HS.HoTen
+ORDER BY DiemTrungBinh DESC;
+
+SELECT HS.MaHS, HS.HoTen,
+       ROUND(AVG(D.Diem),2) AS DTB,
+       CASE 
+           WHEN AVG(D.Diem) >= 8 THEN N'Giỏi'
+           WHEN AVG(D.Diem) >= 6.5 THEN N'Khá'
+           WHEN AVG(D.Diem) >= 5 THEN N'Trung bình'
+           ELSE N'Yếu'
+       END AS HocLuc
+FROM HOC_SINH HS
+JOIN DIEM D ON HS.MaHS = D.MaHS
+GROUP BY HS.MaHS, HS.HoTen;
+
+SELECT HS.MaHS, HS.HoTen, AVG(D.Diem) AS DTB
+FROM HOC_SINH HS
+JOIN DIEM D ON HS.MaHS = D.MaHS
+GROUP BY HS.MaHS, HS.HoTen
+ORDER BY DTB DESC
+LIMIT 3;
+
+SELECT DISTINCT HS.MaHS, HS.HoTen, D.Diem
+FROM HOC_SINH HS
+JOIN DIEM D ON HS.MaHS = D.MaHS
+WHERE D.Diem < 5;
+
+SELECT MH.TenMon, ROUND(AVG(D.Diem),2) AS DiemTB
+FROM DIEM D
+JOIN MON_HOC MH ON D.MaMon = MH.MaMon
+GROUP BY MH.TenMon;
+
+SELECT GV.HoTen, COUNT(PC.MaMon) AS SoMonDay
+FROM PHAN_CONG_GIANG_DAY PC
+JOIN GIAO_VIEN GV ON PC.MaGV = GV.MaGV
+GROUP BY GV.HoTen
+ORDER BY SoMonDay DESC;
+
+SELECT L.TenLop, TKB.Thu, TKB.Tiet, MH.TenMon
+FROM THOI_KHOA_BIEU TKB
+JOIN LOP L ON TKB.MaLop = L.MaLop
+JOIN MON_HOC MH ON TKB.MaMon = MH.MaMon
+WHERE L.MaLop = 'L01'
+ORDER BY TKB.Thu, TKB.Tiet;
+
+SELECT HS.HoTen, COUNT(*) AS SoLanVang
+FROM DIEM_DANH DD
+JOIN HOC_SINH HS ON DD.MaHS = HS.MaHS
+WHERE DD.TrangThai = N'Vắng'
+GROUP BY HS.HoTen
+ORDER BY SoLanVang DESC;
+
+SELECT HS.MaHS, HS.HoTen
+FROM HOC_SINH HS
+LEFT JOIN HOC_SINH_PHU_HUYNH QH ON HS.MaHS = QH.MaHS
+WHERE QH.MaPH IS NULL;
+
+SELECT GioiTinh, COUNT(*) AS SoLuong
+FROM HOC_SINH
+GROUP BY GioiTinh;
+
+SELECT 
+    HS.MaHS,
+    HS.HoTen,
+    ROUND(AVG(D.Diem),2) AS DTB,
+    RANK() OVER (ORDER BY AVG(D.Diem) DESC) AS XepHang
+FROM HOC_SINH HS
+JOIN DIEM D ON HS.MaHS = D.MaHS
+GROUP BY HS.MaHS, HS.HoTen;
